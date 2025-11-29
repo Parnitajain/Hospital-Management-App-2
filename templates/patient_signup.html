@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Patient Sign Up</title>
+  <style>
+    body { font-family: Arial; }
+    .container { width: 300px; margin: auto; margin-top: 50px; padding: 20px; border: 1px solid #ccc; }
+    input, button { width: 100%; margin-bottom: 10px; padding: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Patient Sign Up</h2>
+    <input type="text" id="name" placeholder="Name" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button onclick="signupPatient()">Sign Up</button>
+    <div id="message"></div>
+    <p><a href="/patient/login">Already have an account? Login</a></p>
+  </div>
+<script>
+function signupPatient() {
+  fetch('/patient/signup', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      name: document.getElementById('name').value,
+      email: document.getElementById('email').value,
+      password: document.getElementById('password').value
+    })
+  })
+  .then(res => res.json().then(data => ({status: res.status, body: data})))
+  .then(result => {
+    document.getElementById('message').innerText = result.body.message;
+    if(result.status == 201) {
+        window.location.href = '/patient/login';
+    }
+  });
+}
+</script>
+</body>
+</html>
